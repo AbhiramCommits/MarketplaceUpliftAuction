@@ -6,7 +6,7 @@ import argparse
 import logging
 import sys
 
-from mua.config import load_config
+from mua.config import load_config, repo_root
 
 logger = logging.getLogger("mua")
 
@@ -169,10 +169,19 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+class _RelativePathFormatter(logging.Formatter):
+    """Logs end up in the saved notebook, so paths are shown relative to the repo."""
+
+    def format(self, record: logging.LogRecord) -> str:
+        return super().format(record).replace(f"{repo_root()}/", "")
+
+
 def main(argv: list[str] | None = None) -> int:
-    logging.basicConfig(
-        level=logging.INFO, format="%(asctime)s %(levelname)-7s %(name)s: %(message)s"
+    handler = logging.StreamHandler()
+    handler.setFormatter(
+        _RelativePathFormatter("%(asctime)s %(levelname)-7s %(name)s: %(message)s")
     )
+    logging.basicConfig(level=logging.INFO, handlers=[handler])
     args = build_parser().parse_args(argv)
     return args.func(args)
 

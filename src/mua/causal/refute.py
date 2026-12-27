@@ -19,7 +19,7 @@ matplotlib.use("Agg")
 import numpy as np
 
 from mua.causal.data import load_frame
-from mua.config import resolve
+from mua.config import resolve, shown
 
 logger = logging.getLogger(__name__)
 
@@ -229,7 +229,7 @@ def _write_report(cfg, ate, r_t, r_c, e_val, verdicts, dag_path) -> None:
         f"- Estimand: ATE of `{TREATMENT}` on `{OUTCOME}`",
         f"- Estimate (backdoor linear regression): **{ate:.4f}**",
         f"- Observed outcome rates: treated {r_t:.4f}, control {r_c:.4f}",
-        f"- DAG written to `{dag_path}`",
+        f"- DAG written to `{shown(dag_path)}`",
         "",
         "| refuter | estimated effect | refuted effect | metric | threshold | verdict |",
         "|---|---|---|---|---|---|",
