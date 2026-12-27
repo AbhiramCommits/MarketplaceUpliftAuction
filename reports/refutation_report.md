@@ -3,7 +3,7 @@
 - Estimand: ATE of `promo_treated` on `ordered`
 - Estimate (backdoor linear regression): **0.0251**
 - Observed outcome rates: treated 0.0986, control 0.0702
-- DAG written to `/Users/abhiramkasireddi/MarketplaceUpliftAuction/reports/causal_dag.dot`
+- DAG written to `reports/causal_dag.dot`
 
 | refuter | estimated effect | refuted effect | metric | threshold | verdict |
 |---|---|---|---|---|---|
